@@ -1,0 +1,579 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.heading {
+    font-size: 3.2rem;
+    text-align: center;
+    background-color: forestgreen;
+    color: black;
+    padding: 1rem 0;
+    border-radius: 20px;
+}
+
+.container {
+    padding: 20px;
+}
+
+.flex {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.half1 {
+    flex: 1 1 350px; 
+}
+.half1  .small-box{
+margin-right: 55%;
+}
+.half2 {
+    flex: 1 1 450px;
+    margin: 2rem;
+}
+
+.big-box {
+    width: 100%;
+    
+}
+#mainImage{
+    justify-content: center;
+    align-items: center;
+}
+.small-pics {
+    width: 100%;
+    max-width: 650px;
+    /* margin: 0 auto; */
+    padding: 20px;
+    position: relative; /* ✅ ADD THIS LINE */
+    /* margin-right: 50%; */
+}
+
+/* Thumbnail Arrows Fix */
+.pre-btn, .nextbtn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: white;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+.pre-btn {
+    left: -10px; /* adjust if needed */
+}
+
+.nextbtn {
+    right: -10px; /* adjust if needed */
+}
+
+.big-pic img {
+    height: 650px;
+    width: 100%;
+    max-width: 650px;
+    object-fit: cover;
+    object-position: center;
+    padding: 5rem;
+    display: block;
+}
+
+.small-pics {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+}
+
+.product-container {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 10px 0;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.product-container::-webkit-scrollbar {
+    display: none;
+}
+
+.product-card {
+    flex: 0 0 auto;
+    width: 100px;
+    height: 100px;
+}
+
+.product-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+    border: 1px solid #ddd;
+    transition: transform 0.3s;
+}
+
+.product-thumb:hover, .product-thumb.selected {
+    transform: scale(1.05);
+    border: 2px solid forestgreen;
+    box-shadow: 0 0 10px rgba(34,139,34,0.5);
+}
+
+.pre-btn, .nextbtn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Drag and Drop Area */
+.hero {
+    width: 100%;
+    height: 70vh;
+    background: linear-gradient(#e7baff, #030728);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 6rem;
+    border-radius: 20px;
+}
+
+#drop-area {
+    width: 100%;
+    max-width: 600px;
+    height: 400px;
+    padding: 30px;
+    background: #ffffff;
+    text-align: center;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+#img-view {
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    border: 2px dashed #f7f8ff;
+    background: #f7f8ff;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    padding-top: 3rem;
+    text-align: center;
+}
+
+#img-view p {
+    margin-top: 1rem;
+    font-size: 1.2rem;
+}
+
+#img-view .img {
+    margin-top: 5rem;
+    color: #030728;
+}
+
+#img-view img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-top: 0;
+}
+
+#mainImage {
+    transition: opacity 0.5s ease-in-out;
+}
+
+.product-card button {
+    border: none;
+    background: none;
+    padding: 0;
+}
+
+/* ###################  slider ####################   */
+#slider-wrapper {
+    position: relative;
+    overflow: hidden;
+    max-width: 1200px;
+    margin: 0 70px 55px;
+}
+
+.body {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #b0b4db no-repeat center;
+    min-height: 100vh;
+}
+
+.card-item img {
+    height: 150px;
+    width: 150px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    border: #030728 2px solid;
+    justify-content: stretch;
+}
+
+.card-item {
+    color: #000;
+    user-select: none;
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 8px;
+    justify-content: center;
+    background-color: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.5);
+}
+
+.card-list .card-item .user-profession {
+    font-size: 1.15rem;
+    color: black;
+    font-weight: 500;
+    margin: 14px 0 40px;
+}
+
+.card-list .card-item .message-buttons {
+    font-size: 1.25rem;
+    padding: 10px 35px;
+    color: #030728;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    background: #ffffff;
+    border: 1px solid transparent;
+    transition: all 0.5s ease;
+}
+
+.card-list .card-item .message-buttons:hover {
+    background-color: #b0b4db;
+    border: 2px solid aliceblue;
+    color: black;
+}
+
+.slider-wrapper .swiper-pegination-bullet {
+    height: 15px;
+    width: 15px;
+    background: #ffffff;
+}
+
+.slider-wrapper .swiper-slide-btn {
+    color: #ffffff;
+    margin-top: -50px;
+    transition: 0.2s ease;
+}
+
+.slider-wrapper .swiper-slide-btn:hover {
+    color: #4658ff;
+}
+
+.card-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+}
+
+.card-list .card-item {
+    margin: 1rem;
+}
+
+.card-list::-webkit-scrollbar {
+    display: none;
+}
+
+.card-list {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* ================ Slider Arrows (Updated & Fixed) ================ */
+.pre2-btn, .next2btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    background: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.pre2-btn {
+    left: 10px;
+}
+
+.next2btn {
+    right: 10px;
+}
+
+.pre2-btn, .next2btn {
+    margin-top: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* ================ Thumbnail Arrows Fix ================ */
+.pre-btn, .nextbtn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+}
+.container {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+html, body {
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+body {
+  overflow-x: hidden;
+}
+
+
+/* ########################## calculater ###########################  */
+.bodys{
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: hsl(185, 41%, 84%);
+}
+.container{
+    width: 100%;
+    max-width: 800px;
+    padding: 2rem;
+}
+.splitter{
+    color:  hsl(183, 100%, 15%);
+    letter-spacing: 5px;
+    text-align: center;
+    font-size: 2rem;
+    margin-top: 2rem;
+  }
+
+.bill-container{
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 2rem;
+    display: flex;
+}
+.form-group{
+    margin-bottom: 2rem;
+}
+label{
+    display: block;
+    margin-bottom: 0.5rem;
+    color: hsl(186, 14%, 43%);
+}
+input{
+    width: 100%;
+    padding: 0.5rem 1rem;
+    background-color: hsl(189, 41%, 97%);
+    border: none;
+    text-align: right;
+    border-radius: 5px;
+    color: hsl(183, 100%, 15%);
+    font-size: 1.5rem;
+}
+.tip-option{
+    display: grid;
+    grid-template-columns :repeat(3,1fr);
+    gap: 1rem;
+    margin-top: 1rem;
+}
+.tip-btn{
+    background-color:hsl(183, 100%, 15%) ;
+    color: #ffffff;
+    border: none;
+    padding: 0.5rem;
+    border-radius: 5px;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.tip-btn:hover{
+    background-color: hsl(172, 67%, 45%);
+    color: hsl(183, 100%, 15%);
+  }
+  #custom-tip {
+    width: 100%;
+    text-align: center;
+  }
+.output-section{
+    background-color:hsl(183, 100%, 15%) ;
+    display: flex;
+    color: #ffffff;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2rem;
+    border-radius: 15px;
+    margin-left: 2rem;
+}
+.result{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    align-items: center;
+}
+.result h3{
+    color: #ffffff;
+    margin-right: 8.5rem
+}
+.result p {
+    color: hsl(184, 14%, 56%);
+}
+#tip-amount , #total{
+    font-size: 2rem;
+    color: hsl(172, 67%, 45%);
+}
+#reset{
+    width: 100%;
+    background-color: hsl(172, 67%, 45%);
+    color: black;
+    font-size: 1.5rem;
+    border: none;
+    border-radius: 5px;
+    padding: 0.5rem;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+#reset:hover{
+    background-color: white;
+  }
+
+
+ /* new for me  */
+ .todo-container {
+  background: #352f5b;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 23px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.text-center{
+    text-align: center;
+    color: #fff;
+    font-size: 20px;
+    padding: 1rem;
+}
+
+input[type="text"],
+input[type="text"]:focus {
+  color: #fff;
+  border: none;
+  background: rgba(0, 0, 0, 0.2);
+  max-width: 400px;
+}
+.form-control{
+margin: 1rem;
+width: 400px;
+text-align: center;
+color: #fff;
+border-radius: 20px;
+padding: 1rem;
+}
+.todos li {
+  background: #423a6f;
+  color: #fff;
+  width: 400px;
+  margin-top: 0.5rem;
+  border-radius: 20px;
+  list-style: none;
+  padding: 1rem;
+}
+
+
+.delete{
+   text-align: end;
+   cursor: pointer;
+   padding-left: 50px;
+}
+
+.filtered {
+  display: none !important;
+}
+.btn-light{
+    text-align: center;
+    width: 110px;
+}
+.btn:hover {
+  background: #423a6f;
+  color: #fff;
+  border-top-width: 1px;
+  border-bottom-width: 1px;
+  border-radius: 13px 13px;
+  transition: 0.8s;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 767px) {
+    .card-list {
+        -ms-overflow-style: none;  /* IE & Edge */
+        scrollbar-width: none;  /* Firefox */
+    }
+    .card-list::-webkit-scrollbar {
+        display: none;  /* Chrome/Safari */
+    }
+}
+ @media(max-width:768px){
+      #bill-container{
+        display: inline-block;
+        margin: 0 1rem;
+        padding-right: 1rem;
+      }
+      .container{
+        width: 90%;
+        max-width: 700px;
+        padding: 2rem;
+      }
+    }
+
